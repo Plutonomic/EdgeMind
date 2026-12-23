@@ -27,3 +27,6 @@ keystore.properties
 # OS
 .DS_Store
 Thumbs.db
+
+# Local release staging
+/release/
