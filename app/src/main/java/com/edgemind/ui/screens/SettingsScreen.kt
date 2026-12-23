@@ -102,6 +102,21 @@ fun SettingsScreen(onOpenGallery: () -> Unit) {
                 style = EM.type.footnote, color = c.label2, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 7.dp))
         }
 
+        var crash by remember { mutableStateOf(com.edgemind.CrashLog.read(ctx)) }
+        crash?.let { log ->
+            EMSection(header = "Last crash", footer = "Saved only on this phone. Copy it to report the problem.") {
+                Text(log.lineSequence().take(6).joinToString("\n"), style = EM.type.footnote, color = c.label2,
+                    modifier = Modifier.padding(16.dp))
+                Row(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    EMButton("Copy report", {
+                        ctx.getSystemService(android.content.ClipboardManager::class.java)
+                            .setPrimaryClip(android.content.ClipData.newPlainText("EdgeMind crash", log))
+                    }, kind = ButtonKind.Secondary)
+                    EMButton("Dismiss", { com.edgemind.CrashLog.clear(ctx); crash = null }, kind = ButtonKind.Plain)
+                }
+            }
+        }
+
         EMSection(header = "About") {
             EMRow("Version", divider = BuildConfig.DEBUG, trailing = {
                 Text(BuildConfig.VERSION_NAME, style = EM.type.body, color = c.label2)

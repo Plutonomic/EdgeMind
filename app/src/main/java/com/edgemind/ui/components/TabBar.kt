@@ -51,7 +51,8 @@ fun EMTabBar(items: List<TabItem>, selected: Int, onSelect: (Int) -> Unit, haze:
             val lift by animateDpAsState(if (active) 0.dp else 1.dp, EMMotion.spring(), label = "lift")
             Column(
                 Modifier.weight(1f).fillMaxHeight().clip(EMShapes.pill).background(bg)
-                    .tappable(role = Role.Tab) { onSelect(i) }.padding(top = lift),
+                    // offset, not padding: the spring overshoots below 0dp, and negative padding crashed the app (v0.1.0).
+                    .tappable(role = Role.Tab) { onSelect(i) }.offset(y = lift),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
