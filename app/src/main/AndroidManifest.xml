@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <application
+        android:name=".EdgeMindApp"
+        android:label="@string/app_name"
+        android:usesCleartextTraffic="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/Theme.EdgeMind">
+        <!-- cleartext allowed so a LAN Ollama server (http://192.168.x.x:11434) works -->
+        <activity android:name=".ui.MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Text-selection menu entries ("Rephrase", "Fix spelling", "Check message") in any app -->
+        <activity android:name=".entry.ProcessTextActivity" android:exported="false"
+            android:theme="@style/Theme.EdgeMind.Popup" android:excludeFromRecents="true"
+            android:taskAffinity="" android:windowSoftInputMode="adjustResize" />
+        <activity-alias android:name=".entry.Rephrase" android:targetActivity=".entry.ProcessTextActivity"
+            android:label="Rephrase" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".entry.Spell" android:targetActivity=".entry.ProcessTextActivity"
+            android:label="Fix spelling" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".entry.Check" android:targetActivity=".entry.ProcessTextActivity"
+            android:label="Check message" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+        <service android:name=".assist.NotifListener" android:exported="true"
+            android:label="EdgeMind alerts"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

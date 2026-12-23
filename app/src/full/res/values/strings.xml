@@ -1,0 +1,4 @@
+<resources>
+    <string name="bubble_service_label">EdgeMind floating button</string>
+    <string name="bubble_service_description">Shows a small ✨ button next to the text field you are typing in. When you tap it, EdgeMind reads that field\'s text so it can rephrase, fix spelling or check it, and writes the result back only when you tap Replace. It never reads password fields, does not read other screen content, and sends nothing anywhere unless you chose a cloud model.</string>
+</resources>
